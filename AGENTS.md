@@ -30,7 +30,7 @@ FrooxEngineをデコンパイルしたコードが `./reso-decompile` にあり�
 ## アーキテクチャ上の重要な判断
 
 ### MODではなくスタンドアロンexeにした理由
-ResoniteModLoader (RML) を経由するMOD形式ではなく、スタンドアロンの .NET 10.0 exe として構築しています。理由：
+ResoniteModLoader (RML) を経由するMOD形式ではなく、スタンドアロンの .NET 11.0 exe として構築しています。理由：
 - MODはUnityのGameObject/MonoBehaviour基盤の上で動くため、Unity描画エンジンを避けられない
 - `FrooxEngine.dll` は .NET Standard 2.1 互換であり、Unity外から直接参照可能
 - スタンドアロンにすることで、Unity依存を完全に排除しCPU/メモリ使用を最小化できる

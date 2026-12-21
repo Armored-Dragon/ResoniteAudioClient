@@ -83,7 +83,16 @@ public partial class App : Application
 
             if (MainWindowWithDelayedEngineMode)
             {
-                var vm = new MainViewModel(AppDir, RuntimeBootstrap.CurrentEngineDir ?? string.Empty, LaunchArgs, skipEngineInitialization: true);
+                // If the engine directory wasn't auto-resolved, show the path prompt first.
+                // Without this, the user sees the main window but Sign In and all other features do nothing.
+                if (!RuntimeBootstrap.HasResolvedEngineDirectory())
+                {
+                    desktop.MainWindow = CreatePathPromptWindow(desktop);
+                    base.OnFrameworkInitializationCompleted();
+                    return;
+                }
+
+                var vm = new MainViewModel(AppDir, RuntimeBootstrap.CurrentEngineDir!, LaunchArgs, skipEngineInitialization: true);
                 desktop.MainWindow = new MainWindow { DataContext = vm };
                 _ = Task.Run(async () =>
                 {

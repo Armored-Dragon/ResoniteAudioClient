@@ -34,6 +34,7 @@ ResoniteModLoader (RML) を経由するMOD形式ではなく、スタンドア�
 - MODはUnityのGameObject/MonoBehaviour基盤の上で動くため、Unity描画エンジンを避けられない
 - `FrooxEngine.dll` は .NET Standard 2.1 互換であり、Unity外から直接参照可能
 - スタンドアロンにすることで、Unity依存を完全に排除しCPU/メモリ使用を最小化できる
+- 現在は .NET 11.0 (net11.0) をターゲットフレームワークとしている (.NET SDK 11.x)
 
 ### HeadOutputDevice は `Screen` にすること
 `HeadOutputDevice.Headless` を指定すると、エンジンは「画面なし・音なし・入力なしのサーバー用途」と判断し、以下を**すべてスキップ**します：

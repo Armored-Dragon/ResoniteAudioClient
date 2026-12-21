@@ -47,7 +47,10 @@ public class AuthService
     public async Task<LoginResult> LoginAsync(string username, string password, string? totp = null)
     {
         if (_engine.Cloud.CurrentUser != null)
-            return new LoginResult(false, $"Already logged in as '{_engine.Cloud.CurrentUsername}'. Use logout first.");
+        {
+            var msg = $"Already logged in as '{_engine.Cloud.CurrentUsername}'. Use logout first.";
+            return new LoginResult(false, msg);
+        }
 
         try
         {
@@ -58,11 +61,15 @@ public class AuthService
             if (result.IsOK)
             {
                 NotifyLoginChanged();
-                return new LoginResult(true, $"Logged in as: {_engine.Cloud.CurrentUsername}");
+                var uname = _engine.Cloud.CurrentUsername ?? "(unknown)";
+                return new LoginResult(true, $"Logged in as: {uname}");
             }
             if (string.Equals(result.Content, "TOTP", StringComparison.OrdinalIgnoreCase))
+            {
                 return new LoginResult(false, "A TOTP code is required for this account.", RequiresTotp: true);
-            return new LoginResult(false, $"{result.State} - {result.Content}");
+            }
+            var failMsg = $"{result.State} - {result.Content}";
+            return new LoginResult(false, failMsg);
         }
         catch (Exception ex)
         {

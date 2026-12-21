@@ -158,9 +158,9 @@ public partial class MainViewModel : ObservableObject
             var host = await EngineHost.StartAsync(
                 appDir, engineDir, args,
                 progress: new AudioClient.Core.EngineInitProgress(
-                    msg => UpdateStatus(msg),
-                    msg => UpdateStatus(msg),
-                    () => UpdateStatus("Engine ready.")));
+                    msg => Elements.Core.UniLog.Log(msg),
+                    msg => Elements.Core.UniLog.Log(msg),
+                    () => Elements.Core.UniLog.Log("[AudioClient] Engine ready.")));
 
             _host = host;
             host.Sessions.AutoEquipAudioClientAvatarEnabled = _guiSettings.AutoEquipAudioClientAvatar;
@@ -239,8 +239,9 @@ public partial class MainViewModel : ObservableObject
                 if (Enum.TryParse<OnlineStatus>(status, out var onlineStatus))
                     host.PostToEngine(() => host.Auth.SetOnlineStatus(onlineStatus));
             };
-            StatusBar.OnShowLogin = () => _ = Dispatcher.UIThread.InvokeAsync(() =>
-                Login.ShowLogin(host.Auth.IsLoggedIn, host.Auth.CurrentUsername ?? ""));
+            StatusBar.OnShowLogin = () =>
+                _ = Dispatcher.UIThread.InvokeAsync(() =>
+                    Login.ShowLogin(host.Auth.IsLoggedIn, host.Auth.CurrentUsername ?? ""));
             StatusBar.OnOpenSettings = () => _ = Dispatcher.UIThread.InvokeAsync(Settings.Show);
             StatusBar.OnGetInputDevices = () => host.Audio.GetInputDevices();
             StatusBar.OnGetOutputDevices = () => host.Audio.GetOutputDevices();

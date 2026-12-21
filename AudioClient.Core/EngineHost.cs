@@ -52,6 +52,9 @@ public class EngineHost : IDisposable
         IEngineInitProgress? progress = null,
         Action<string>? logHandler = null)
     {
+        if (!System.IO.Directory.Exists(engineDir))
+            Console.WriteLine($"[EngineHost.StartAsync] WARNING: engineDir does not exist!");
+        
         LoggingHelper.Initialize(appDir, (prefix, msg, line) =>
         {
             logHandler?.Invoke(line);

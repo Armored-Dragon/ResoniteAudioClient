@@ -1,4 +1,3 @@
-using System;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -38,7 +37,8 @@ public partial class LoginViewModel : ObservableObject
         ErrorMessage = "";
         try
         {
-            var result = await (OnLogin?.Invoke(Username, Password, RequiresTotp ? TotpCode : null) ?? Task.FromResult(new LoginResult(false, "Not connected")));
+            var loginFn = OnLogin;
+            var result = await (loginFn?.Invoke(Username, Password, RequiresTotp ? TotpCode : null) ?? Task.FromResult(new LoginResult(false, "Not connected")));
             if (result.IsOK)
             {
                 Password = "";
@@ -53,6 +53,10 @@ public partial class LoginViewModel : ObservableObject
                     TotpCode = "";
                 ErrorMessage = result.Message;
             }
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = $"Unexpected error: {ex.Message}";
         }
         finally
         {

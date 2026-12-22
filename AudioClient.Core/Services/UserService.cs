@@ -98,6 +98,38 @@ public class UserService
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
+    public void LockToUser(string targetUserName)
+    {
+        var world = _engine.WorldManager.FocusedWorld;
+        if (world == null) return;
+        var localUser = world.LocalUser;
+        if (localUser?.Root == null) return;
+
+        User? targetUser = null;
+        foreach (var user in world.AllUsers)
+        {
+            if (string.Equals(user.UserName, targetUserName, StringComparison.OrdinalIgnoreCase))
+            { targetUser = user; break; }
+        }
+        if (targetUser == null || targetUser.IsLocalUser || targetUser.Root == null) return;
+
+        var capturedTarget = targetUser.Root;
+        var capturedLocal = localUser.Root;
+        world.RunSynchronously(() =>
+        {
+            // Teleport to the target's head position first
+            var headPos = capturedTarget.HeadPosition;
+            capturedLocal.JumpToPoint(headPos, 1.0f);
+
+            // Parent local root slot to target's root slot (keep global transform so we don't snap)
+            capturedLocal.Slot.SetParent(capturedTarget.Slot, keepGlobalTransform: true);
+
+            var loco = capturedLocal.Slot.GetComponentInChildren<LocomotionController>();
+            if (loco != null) SwitchToNoClip(loco);
+        });
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
     public List<string> GetLocomotionModules()
     {
         var world = _engine.WorldManager.FocusedWorld;

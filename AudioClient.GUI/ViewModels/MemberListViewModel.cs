@@ -53,6 +53,7 @@ public partial class MemberListViewModel : ObservableObject
     public Func<string, Task<string?>>? FetchIconUrl { get; set; }
 
     public Action<MemberItemViewModel>? OnMoveToRequested { get; set; }
+    public Action<MemberItemViewModel>? OnLockToRequested { get; set; }
     public Action<MemberItemViewModel>? OnShowInfoRequested { get; set; }
 
     public void Update(List<UserInfo> users)
@@ -87,6 +88,13 @@ public partial class MemberListViewModel : ObservableObject
     {
         if (item == null) return;
         OnMoveToRequested?.Invoke(item);
+    }
+
+    [RelayCommand]
+    private void LockTo(MemberItemViewModel? item)
+    {
+        if (item == null) return;
+        OnLockToRequested?.Invoke(item);
     }
 
     [RelayCommand]

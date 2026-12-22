@@ -47,6 +47,7 @@ public partial class StatusBarViewModel : ObservableObject
     public Func<List<DeviceInfo>>? OnGetOutputDevices { get; set; }
     public Action<int>? OnSetInputDevice { get; set; }
     public Action<int>? OnSetOutputDevice { get; set; }
+    public Action? OnRefreshDevices { get; set; }
 
     partial void OnIsMutedChanged(bool value)
         => MuteButtonText = value ? "🔇" : "🎤";
@@ -152,6 +153,9 @@ public partial class StatusBarViewModel : ObservableObject
         IsOutputDevicePopupOpen = false;
         OnSetOutputDevice?.Invoke(index);
     }
+
+    [RelayCommand]
+    private void RefreshDevices() => OnRefreshDevices?.Invoke();
 
     private static void RefreshDeviceList(ObservableCollection<DeviceInfo> target, Func<List<DeviceInfo>>? source)
     {

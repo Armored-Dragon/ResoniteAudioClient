@@ -272,6 +272,8 @@ public partial class MainViewModel : ObservableObject
             // Member list
             MemberList.OnMoveToRequested = item =>
                 host.PostToEngine(() => host.Users.MoveToUser(item.UserName));
+            MemberList.OnLockToRequested = item =>
+                host.PostToEngine(() => host.Users.LockToUser(item.UserName));
             MemberList.OnShowInfoRequested = item =>
                 _ = Dispatcher.UIThread.InvokeAsync(() =>
                     UserInfoPopup.Show(item.UserName, item.UserId, item.IsContact));

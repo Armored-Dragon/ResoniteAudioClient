@@ -75,6 +75,12 @@
                                             Background="{StaticResource BrushBgDark}"
                                             Foreground="{StaticResource BrushTextPrimary}"
                                             FontSize="10" Padding="4,2" CornerRadius="3" />
+                                    <Button Content="LockTo"
+                                            Command="{Binding $parent[ItemsControl].((vm:MemberListViewModel)DataContext).LockToCommand}"
+                                            CommandParameter="{Binding}"
+                                            Background="{StaticResource BrushBgDark}"
+                                            Foreground="{StaticResource BrushTextPrimary}"
+                                            FontSize="10" Padding="4,2" CornerRadius="3" />
                                     <Button Content="Info"
                                             Command="{Binding $parent[ItemsControl].((vm:MemberListViewModel)DataContext).ShowInfoCommand}"
                                             CommandParameter="{Binding}"

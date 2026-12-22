@@ -122,7 +122,16 @@
                    Placement="Top" IsLightDismissEnabled="True">
                 <Border Background="{StaticResource BrushBgLight}" CornerRadius="6" Padding="6"
                         BoxShadow="0 4 16 0 #88000000">
-                    <ScrollViewer MaxHeight="260">
+                    <StackPanel Spacing="2">
+                        <Button Command="{Binding $parent[Popup].((vm:MainViewModel)DataContext).StatusBar.RefreshDevicesCommand}"
+                                Background="Transparent" Foreground="{StaticResource BrushTextPrimary}"
+                                Padding="8,4" HorizontalAlignment="Right"
+                                ToolTip.Tip="Refresh devices">
+                            <Path Width="14" Height="14"
+                                  Data="{StaticResource IconRefresh}"
+                                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  Stretch="Uniform" />
+                        </Button>
                         <ItemsControl ItemsSource="{Binding InputDevices}" MinWidth="220">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="models:DeviceInfo">
@@ -141,7 +150,7 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
-                    </ScrollViewer>
+                    </StackPanel>
                 </Border>
             </Popup>
 
@@ -235,7 +244,16 @@
                    Placement="Top" IsLightDismissEnabled="True">
                 <Border Background="{StaticResource BrushBgLight}" CornerRadius="6" Padding="6"
                         BoxShadow="0 4 16 0 #88000000">
-                    <ScrollViewer MaxHeight="260">
+                    <StackPanel Spacing="2">
+                        <Button Command="{Binding $parent[Popup].((vm:MainViewModel)DataContext).StatusBar.RefreshDevicesCommand}"
+                                Background="Transparent" Foreground="{StaticResource BrushTextPrimary}"
+                                Padding="8,4" HorizontalAlignment="Right"
+                                ToolTip.Tip="Refresh devices">
+                            <Path Width="14" Height="14"
+                                  Data="{StaticResource IconRefresh}"
+                                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  Stretch="Uniform" />
+                        </Button>
                         <ItemsControl ItemsSource="{Binding OutputDevices}" MinWidth="220">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="models:DeviceInfo">
@@ -254,7 +272,7 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
-                    </ScrollViewer>
+                    </StackPanel>
                 </Border>
             </Popup>
 

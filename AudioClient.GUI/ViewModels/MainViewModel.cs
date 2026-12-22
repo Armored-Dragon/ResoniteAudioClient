@@ -247,6 +247,7 @@ public partial class MainViewModel : ObservableObject
             StatusBar.OnGetOutputDevices = () => host.Audio.GetOutputDevices();
             StatusBar.OnSetInputDevice = index => host.PostToEngine(() => host.Audio.SetInputDevice(index));
             StatusBar.OnSetOutputDevice = index => host.PostToEngine(() => host.Audio.SetOutputDevice(index));
+            StatusBar.OnRefreshDevices = () => host.PostToEngine(() => host.Audio.RefreshAudioDevices());
 
             // Browse sessions: click → preview
             BrowseSessions.OnRefreshRequested = () =>

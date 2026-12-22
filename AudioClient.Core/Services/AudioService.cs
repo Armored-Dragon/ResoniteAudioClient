@@ -133,6 +133,12 @@ public class AudioService
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
+    public void RefreshAudioDevices()
+    {
+        _engine.AudioSystem.RefreshAudioDevices();
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
     internal void Refresh()
     {
         bool muted = _engine.AudioSystem.IsMuted;
